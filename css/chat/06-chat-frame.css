@@ -1,0 +1,11 @@
+/* Chat frame (inside a floating window): embed-mode overrides
+   (section 06 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- chat frame (inside a floating window) ---- */
+html.embed,html.embed body{background:none!important;height:100%}
+
+html.embed body{display:block;padding:0;overflow:hidden}
+
+html.embed .app{position:static;width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;border:0;border-radius:0;box-shadow:none}
+
+html.embed .modal,html.embed .qroverlay{top:43px}

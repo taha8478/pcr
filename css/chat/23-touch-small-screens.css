@@ -1,0 +1,25 @@
+/* Touch & small screens
+   (section 23 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- touch & small screens ---- */
+@media (pointer:coarse){
+  .dot{width:16px;height:16px}
+  .attach:not(.recording),.send{width:46px;height:46px}
+  .copy,.qrbtn,.action{min-height:48px}
+  .u{padding:10px 12px}
+  .react-btn,.replybar-cancel{min-width:44px;min-height:44px}
+}
+
+@media (max-width:760px){
+  .chat{padding:14px 12px 8px}
+  .bubble{max-width:88%}
+  .card{padding:22px 18px;border-radius:22px}
+  .card h2{font-size:19px}
+  .compose{padding:6px 6px 6px 14px;margin-bottom:6px}
+  .jump{bottom:96px;right:14px}
+  .sidebtn{width:42px;height:36px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .dot,.u,.copy,.qrbtn,.emoji-opt,.compose{transition:none}
+}

@@ -1,0 +1,64 @@
+/* Persian/RTL, readability, touch, low-power mode
+   (section 13 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- v2: Persian/RTL, readability, touch, low-power ---- */
+.btext,.body,#input,.replyq,.replybar-text,.bnick,.topic{font-family:Vazirmatn,"Segoe UI",system-ui,-apple-system,Tahoma,"Noto Naskh Arabic",sans-serif}
+
+.btext{font-size:14px;unicode-bidi:plaintext;text-align:start}
+
+.btext a{color:var(--c);text-decoration:underline}
+
+#input{font-size:14px}
+
+#input::placeholder{color:#6f7b88}
+
+.btime,.tm{font-size:12px;color:#8593a3}
+
+.react-btn{font-size:12px;color:#8593a3}
+
+.st{font-size:12px;color:#7d8998}
+
+.small,.diagline{font-size:12px}
+
+.u{font-size:12px}
+
+.bnick{font-size:12.5px}
+
+.sys,.err,.note{font-size:13px}
+
+.mob-only{display:none}
+
+.att-img{cursor:zoom-in}
+
+@media (pointer:coarse){
+  .dots{gap:14px}
+  .dot{width:17px;height:17px}
+  .react-btn,.replybar-cancel{min-width:38px;min-height:34px}
+  .emoji-opt{padding:6px 10px}
+  .send,.attach{min-height:40px}
+  #input{font-size:16px}
+}
+
+@media (max-width:760px){
+  .mob-only{display:block}
+}
+
+html.lite .side, html.lite .chat, html.lite .compose, html.lite .card, html.lite .modal{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+.msg.old{opacity:.7}
+
+html.light.embed img,html.light.embed video,html.light.embed canvas,html.light.embed .att-img{filter:invert(1) hue-rotate(180deg)}
+
+.btext.deleted{opacity:.6;font-style:italic}
+
+.edited{font-size:12px;color:#8593a3}
+
+.ctxm{position:fixed;z-index:9999;background:#0e131a;border:1px solid var(--b);border-radius:10px;padding:4px;display:flex;flex-direction:column;min-width:170px;box-shadow:0 8px 28px #000a}
+
+.ctxm button{background:none;border:0;color:var(--t);font:13px var(--f);text-align:start;padding:10px 12px;border-radius:7px;cursor:pointer}
+
+.ctxm button:hover,.ctxm button:focus-visible{background:var(--b);outline:0}
+
+#input{resize:none;max-height:120px;line-height:1.5;overflow-y:auto;display:block;padding:0}
+
+.btext{white-space:pre-wrap;overflow-wrap:anywhere}

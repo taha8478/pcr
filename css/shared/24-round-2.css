@@ -1,0 +1,5 @@
+/* Round 2: connection status, empty conversation, about, small polish
+   (section 24 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* small polish */
+button, summary, label[for]{cursor:pointer}

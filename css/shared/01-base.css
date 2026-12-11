@@ -1,0 +1,16 @@
+/* Base: variables, reset, app skeleton, bars, sidebars, messages, composer basics
+   (section 01 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+:root{--bg:#05070a;--p:#0a0e13;--p2:#0e131a;--t:#d7dde5;--m:#8593a3;--g:#67e480;--c:#58d5ff;--y:#f3d36b;--r:#ff6b7a;--pm:#c792ea;--b:#202833;--f:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+
+*{box-sizing:border-box}
+
+html,body{width:100%;margin:0;background:var(--bg);color:var(--t);font-family:var(--f);overflow-x:hidden}
+
+html,body{height:100vh}
+
+@supports (height:100dvh){
+  html,body{height:100dvh}
+}
+
+body{display:grid;place-items:center;padding:20px;overflow:hidden}

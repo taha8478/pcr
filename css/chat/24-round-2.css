@@ -1,0 +1,66 @@
+/* Round 2: connection status, empty conversation, about, small polish
+   (section 24 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ======================= round 2 ======================= */
+/* connection status: text + dot (never colour alone) */
+.cdot{display:inline-flex;align-items:center;gap:7px;width:auto;height:auto;margin-right:14px;padding:3px 10px 3px 8px;border-radius:999px;
+  background:var(--fill)!important;border:1px solid var(--line);box-shadow:none!important;animation:none;font:600 11.5px/1 var(--ui);color:#cdd5e0;vertical-align:middle}
+
+.cdot::before{content:"";width:8px;height:8px;border-radius:50%;background:#d9a441;animation:cpulse 1.6s ease-in-out infinite}
+
+.cdot::after{content:"Connecting"}
+
+.cdot.ok::before{background:var(--ok);animation:none;box-shadow:0 0 8px rgba(75,227,138,.6)}
+
+.cdot.ok::after{content:"Connected"}
+
+.cdot.bad::before{background:#ff5a60;animation:none;box-shadow:0 0 8px rgba(255,90,96,.6)}
+
+.cdot.bad::after{content:"Disconnected"}
+
+@media (max-width:420px){
+  .cdot{padding:6px;gap:0}
+  .cdot::after{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cdot::before{animation:none}
+}
+
+/* empty conversation */
+#chat:empty{display:grid;place-content:center;justify-items:center;gap:14px;text-align:center}
+
+#chat:empty::before{content:"";width:64px;height:64px;background:#6db4ff;opacity:.85;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z%22/%3E%3C/svg%3E") center/contain no-repeat}
+
+#chat:empty::after{content:"No messages yet\A Create a room or join one to start chatting";white-space:pre-line;font:500 14px/1.7 var(--ui);color:#aab5c2;max-width:30ch}
+
+/* about: collapsible */
+details.about{margin:12px 0 0}
+
+details.about>summary{cursor:pointer;list-style:none}
+
+details.about>summary::-webkit-details-marker{display:none}
+
+details.about>summary::after{content:"+";float:right;color:#8795a6;font-weight:400}
+
+details.about[open]>summary::after{content:"–"}
+
+#bootstrapDiagDetails>summary{letter-spacing:.06em;font-size:12px}
+
+/* small polish */
+.copy, .qrbtn, .dot, .reaction, .emoji-opt, .replyq, .jump{cursor:pointer}
+
+.btime,.tm,.clock,.xferpct,#jumpN{font-variant-numeric:tabular-nums}
+
+.msg[data-mid]:hover .bubble{border-color:rgba(255,255,255,.22)}
+
+.msg.bubble-row.self[data-mid]:hover .bubble{filter:brightness(1.05)}
+
+.chat{-webkit-mask-image:linear-gradient(#0000,#000 14px);mask-image:linear-gradient(#0000,#000 14px)}
+
+.xferbar{height:6px}
+
+@media (forced-colors:active){
+  .bubble,.field,.action,.send{border:1px solid CanvasText}
+  .cdot::before{forced-color-adjust:none}
+}

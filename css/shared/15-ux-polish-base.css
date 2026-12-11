@@ -1,0 +1,31 @@
+/* UX polish layer: tokens and base refinements
+   (section 15 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ======================================================================
+   ux-polish — visual refinement layer (CSS only; no logic changed)
+   Principles: AA contrast, 44px touch targets, visible focus, SVG icons
+   instead of emoji, semantic tokens, calm shadows, RTL-friendly.
+   ====================================================================== */
+:root{
+  --ui:system-ui,-apple-system,"Segoe UI",Vazirmatn,Tahoma,"Noto Sans Arabic",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --f:var(--ui);
+  --m:#9aa7b6;                 /* muted text, ~7:1 on the dark surfaces */
+  --t:#e6ebf2;
+  --accent:#4da3ff;--accent-2:#0a6cf0;--accent-soft:rgba(77,163,255,.16);
+  --ok:#4be38a;--warn:#f3d36b;--danger:#ff7b86;
+  --line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.16);
+  --fill:rgba(255,255,255,.055);--fill-2:rgba(255,255,255,.09);
+  --ring:0 0 0 3px rgba(77,163,255,.38);
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+body, button, input, textarea, select{font-family:var(--ui)}
+
+code{font-family:var(--mono)}
+
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+
+::selection{background:rgba(77,163,255,.40);color:#fff}

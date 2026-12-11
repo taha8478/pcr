@@ -1,0 +1,5 @@
+/* Glass "new chat" button, snap preview, floating windows and resize handles
+   (section 07 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- desktop host: glass "new chat" button + floating windows ---- */
+html:not(.embed) body>*:not(#host):not(script):not(style){display:none!important}

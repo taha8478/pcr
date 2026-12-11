@@ -1,0 +1,8 @@
+/* Status bar
+   (section 20 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+.ok{color:var(--ok)}
+
+.wait{color:var(--warn)}
+
+.bad{color:var(--danger)}

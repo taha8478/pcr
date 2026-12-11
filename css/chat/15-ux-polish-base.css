@@ -1,0 +1,10 @@
+/* UX polish layer: tokens and base refinements
+   (section 15 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+.app{font-family:var(--ui)}
+
+.code, .diagline, .peerbox span{font-family:var(--mono)}
+
+.app :where(button,a,summary,.copy,.qrbtn,[role=button]):focus-visible{outline:2px solid #8cc6ff;outline-offset:2px;border-radius:10px}
+
+.field:focus,.field:focus-visible{outline:0;border-color:var(--accent);box-shadow:var(--ring)}

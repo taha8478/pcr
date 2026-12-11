@@ -1,0 +1,26 @@
+/* Accessibility / UX refinements
+   (section 25 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ===== a11y / UX refinements ===== */
+.card:focus,.qrbox:focus{outline:none}
+
+.status>#sd{flex:0 0 auto}
+
+.msg[data-mid]:focus-visible{outline:2px solid #8cc6ff;outline-offset:2px;border-radius:12px}
+
+.msg[data-mid]:focus-visible .bubble{border-color:rgba(255,255,255,.4)}
+
+.msg[data-mid]:active .bubble{border-color:rgba(255,255,255,.3);filter:brightness(1.08)}
+
+button.copy{width:100%;font-family:inherit;text-align:center;cursor:pointer}
+
+.field,.attach,.copy,.qrbtn,.emoji-opt{border-color:#5f6f80}
+
+.ctxm button:focus-visible{outline:2px solid #8cc6ff;outline-offset:-2px}
+
+@media (pointer:coarse){
+  .dots{gap:20px}
+  .dot{position:relative}
+  .dot::after{content:"";position:absolute;inset:-10px}
+  .react-btn,.replybar-cancel,.emoji-opt,.attach,.send,.action,.copy,.qrbtn,.sidebtn,.jump,.xfercancel,.qrclose,.btnlink{min-width:44px;min-height:44px}
+}

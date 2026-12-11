@@ -1,0 +1,15 @@
+/* Desktop host: glass launcher, dock, help
+   (section 22 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- desktop host (glass launcher, dock, help) ---- */
+.ghint{color:rgba(255,255,255,.78);font-size:14px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+
+#bgclock{color:rgba(255,255,255,.32)}
+
+.tbb{border-radius:14px}
+
+#help{font-size:13.5px;line-height:1.85}
+
+#help b{color:#b6d1ff}
+
+.dk .tip{font-size:12.5px}

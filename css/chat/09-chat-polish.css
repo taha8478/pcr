@@ -1,0 +1,43 @@
+/* Message grouping, day separators, jump button, connection dot
+   (section 09 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- chat polish: grouping, day separators, jump button, status dot ---- */
+.main{position:relative}
+
+.msg.bubble-row.cont{margin-top:1px}
+
+.msg.bubble-row.cont .bhead{display:none}
+
+.msg.bubble-row.cont .bubble{border-top-left-radius:4px}
+
+.msg.bubble-row.self.cont .bubble{border-top-left-radius:13px;border-top-right-radius:4px}
+
+.daysep{display:flex;align-items:center;gap:10px;margin:12px 0 8px;color:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+.daysep::before,.daysep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#2a3442,transparent)}
+
+.jump{position:absolute;right:22px;bottom:92px;z-index:5;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;cursor:pointer;
+  border:1px solid #31563b;background:rgba(16,33,22,.88);color:var(--g);font:12px var(--f);
+  box-shadow:0 8px 26px rgba(0,0,0,.45);opacity:0;transform:translateY(10px) scale(.92);pointer-events:none;
+  transition:opacity .22s,transform .22s,box-shadow .2s}
+
+.jump.show{opacity:1;transform:none;pointer-events:auto}
+
+.jump:hover{box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 16px #28c84040}
+
+@keyframes rpop{0%{transform:scale(.55)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+
+.reaction.pop{animation:rpop .38s cubic-bezier(.2,1.5,.4,1)}
+
+@keyframes cpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,190,60,.55)}50%{box-shadow:0 0 0 6px rgba(255,190,60,0)}}
+
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:middle;background:#d9a441;animation:cpulse 1.6s ease-in-out infinite;transition:background .3s}
+
+.cdot.ok{background:var(--g);animation:none;box-shadow:0 0 8px #28c84080}
+
+.cdot.bad{background:#e5484d;animation:none;box-shadow:0 0 8px #e5484d80}
+
+@media (prefers-reduced-motion:reduce){
+  .reaction.pop,.cdot{animation:none}
+  .jump{transition:none}
+}

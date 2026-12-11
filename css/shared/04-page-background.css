@@ -1,0 +1,5 @@
+/* Page background colour
+   (section 04 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
+
+/* ---- page background (behind the chat window) ---- */
+html,body{background:#021039}
