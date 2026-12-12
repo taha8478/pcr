@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "start:lan": "node scripts/serve.mjs --lan",
     "start:dist": "node scripts/serve.mjs dist",
     "build": "node scripts/build.mjs",
     "build:single": "node scripts/build.mjs --single",
