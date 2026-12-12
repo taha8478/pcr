@@ -1,5 +1,7 @@
 /* iMessage-style black & blue theme, glass bubbles, shadows
    (section 14 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
-/* ---- v10: iMessage-style black & blue, glass bubbles, shadows ---- */
-:root{--c:#4da3ff}
+/* ---- iMessage-style black & blue, glass bubbles, shadows ---- */
+:root {
+  --c: #4da3ff;
+}

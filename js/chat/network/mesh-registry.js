@@ -1,26 +1,38 @@
 /* network/mesh-registry.js
-   Connection teardown, mesh graph registry, reconnect back-off, who initiates a link
-   (part of the chat window — all chat scripts share one global scope and must load in the order listed in chat.html) */
-"use strict";
+   Connection teardown, mesh graph registry, reconnect back-off, who initiates a link */
 
-function closeAllConnections(){
-  for(const p of S.peers.values()){
-    try{p.dc?.close()}catch{}
-    try{p.pc?.close()}catch{}
+import { MESH_STATE } from "../core/constants.js";
+import { S } from "../core/state.js";
+import { bootstrapLog } from "./bootstrap-state.js";
+import { currentRoster, renderUsers } from "../ui/roster-and-users.js";
+import { network } from "./network-api.js";
+
+export function closeAllConnections() {
+  for (const p of S.peers.values()) {
+    try {
+      p.dc?.close();
+    } catch {}
+    try {
+      p.pc?.close();
+    } catch {}
   }
   S.peers.clear();
-  try{S.peerData?.close()}catch{}
-  try{S.hostPc?.close()}catch{}
-  // §LEAVE-CLEANUP: null these out (not just closed) so nothing left
+  try {
+    S.peerData?.close();
+  } catch {}
+  try {
+    S.hostPc?.close();
+  } catch {}
+  // null these out (not just closed) so nothing left
   // over from the old session — a stray reconnect timer, a delayed
   // callback — can ever mistake a closed/replaced connection for a live
   // one via a truthy S.peerData/S.hostPc check.
-  S.peerData=null;
-  S.hostPc=null;
+  S.peerData = null;
+  S.hostPc = null;
 }
 
-function connectedCount(){
-  return [...S.peers.values()].filter(p=>p.connected).length;
+export function connectedCount() {
+  return [...S.peers.values()].filter(p => p.connected).length;
 }
 
 /* ==================================================================
@@ -56,106 +68,135 @@ function connectedCount(){
    replies — never a hop for another participant's chat/DM/file/
    reaction/typing. */
 
-function meshEntry(participantId){
+export function meshEntry(participantId) {
   return S.mesh.get(participantId) || null;
 }
 
-function meshEnsureEntry(participantId){
+export function meshEnsureEntry(participantId) {
   let e = S.mesh.get(participantId);
-  if(!e){
-    e = { participantId, pc:null, dc:null, state:MESH_STATE.NEW, initiator:false, attempt:null, createdAt:Date.now(), lastActivity:Date.now(), sendQueue:[], reconnectAttempts:0, reconnectTimer:null };
+  if (!e) {
+    e = {
+      participantId,
+      pc: null,
+      dc: null,
+      state: MESH_STATE.NEW,
+      initiator: false,
+      attempt: null,
+      createdAt: Date.now(),
+      lastActivity: Date.now(),
+      sendQueue: [],
+      reconnectAttempts: 0,
+      reconnectTimer: null,
+    };
     S.mesh.set(participantId, e);
   }
   return e;
 }
 
-function meshTeardown(participantId){
+export function meshTeardown(participantId) {
   const e = S.mesh.get(participantId);
-  if(!e) return;
-  // §11 (review fix): a departed/torn-down participant must not have a
+  if (!e) return;
+  // a departed/torn-down participant must not have a
   // pending reconnect timer fire later and resurrect a connection to
   // someone no longer in the room.
-  if(e.reconnectTimer){ clearTimeout(e.reconnectTimer); e.reconnectTimer=null; }
-  try{ e.dc?.close(); }catch{}
-  try{ e.pc?.close(); }catch{}
+  if (e.reconnectTimer) {
+    clearTimeout(e.reconnectTimer);
+    e.reconnectTimer = null;
+  }
+  try {
+    e.dc?.close();
+  } catch {}
+  try {
+    e.pc?.close();
+  } catch {}
   S.mesh.delete(participantId);
 }
 
-// §LEAVE-CLEANUP: tears down every direct mesh link and cancels every
+// tears down every direct mesh link and cancels every
 // pending reconnect timer in one pass — used on leave/rejoin so no
 // connection, timer, or in-flight signal from the old session can ever
 // fire again once the room is left. meshTeardown() already handles the
 // per-entry close+timer-cancel; this just applies it to everyone and
 // clears the outgoing signal queue on top.
-function closeAllMeshConnections(){
-  for(const id of [...S.mesh.keys()]) meshTeardown(id);
+export function closeAllMeshConnections() {
+  for (const id of [...S.mesh.keys()]) meshTeardown(id);
   S.mesh.clear();
-  S.meshSignalQueue=[];
+  S.meshSignalQueue = [];
 }
 
-// §8/§9 (review fix): small bounded-exponential-backoff auto-reconnect
+// small bounded-exponential-backoff auto-reconnect
 // for a direct mesh link that dropped to FAILED/DISCONNECTED while the
 // participant is still a member of the current roster. This only ever
 // calls network.connectPeer(), which itself only ever talks to the Host
 // for SDP/ICE signaling (mesh-offer/mesh-answer) — never for application
 // data — and already guards against duplicate connections via its own
-// CONNECTED/CONNECTING/SIGNALING check (§12).
-const MESH_RECONNECT_BASE_MS=1000;
-const MESH_RECONNECT_MAX_MS=8000;
-const MESH_RECONNECT_MAX_ATTEMPTS=5;
+// CONNECTED/CONNECTING/SIGNALING check ().
+const MESH_RECONNECT_BASE_MS = 1000;
+const MESH_RECONNECT_MAX_MS = 8000;
+const MESH_RECONNECT_MAX_ATTEMPTS = 5;
 
-function scheduleMeshReconnect(participantId){
-  const e=meshEntry(participantId);
-  if(!e) return;
-  if(e.reconnectTimer) return; // already scheduled — don't stack timers
-  if((e.reconnectAttempts||0)>=MESH_RECONNECT_MAX_ATTEMPTS) return; // give up quietly, stay FAILED/DISCONNECTED
-  if(!currentRoster().some(u=>u.id===participantId)) return; // §11: not a current room member — never reconnect
+function scheduleMeshReconnect(participantId) {
+  const e = meshEntry(participantId);
+  if (!e) return;
+  if (e.reconnectTimer) return; // already scheduled — don't stack timers
+  if ((e.reconnectAttempts || 0) >= MESH_RECONNECT_MAX_ATTEMPTS) return; // give up quietly, stay FAILED/DISCONNECTED
+  if (!currentRoster().some(u => u.id === participantId)) return; // not a current room member — never reconnect
 
-  const attempt=(e.reconnectAttempts||0)+1;
-  const delay=Math.min(MESH_RECONNECT_BASE_MS*Math.pow(2,attempt-1), MESH_RECONNECT_MAX_MS);
+  const attempt = (e.reconnectAttempts || 0) + 1;
+  const delay = Math.min(MESH_RECONNECT_BASE_MS * Math.pow(2, attempt - 1), MESH_RECONNECT_MAX_MS);
 
-  bootstrapLog("mesh-reconnect-scheduled",{role:S.role,target:participantId,attempt,delayMs:delay});
+  bootstrapLog("mesh-reconnect-scheduled", { role: S.role, target: participantId, attempt, delayMs: delay });
 
-  e.reconnectTimer=setTimeout(()=>{
-    const cur=meshEntry(participantId);
-    if(!cur) return; // torn down while waiting
-    cur.reconnectTimer=null;
-    // §12: duplicate-reconnect protection — skip if something already
+  e.reconnectTimer = setTimeout(() => {
+    const cur = meshEntry(participantId);
+    if (!cur) return; // torn down while waiting
+    cur.reconnectTimer = null;
+    // duplicate-reconnect protection — skip if something already
     // brought this link back (or is actively bringing it back)
-    if(cur.state===MESH_STATE.CONNECTED || cur.state===MESH_STATE.CONNECTING || cur.state===MESH_STATE.SIGNALING) return;
-    if(!currentRoster().some(u=>u.id===participantId)) return; // left while we were waiting
-    cur.reconnectAttempts=attempt;
-    bootstrapLog("mesh-reconnect-attempt",{role:S.role,target:participantId,attempt});
+    if (
+      cur.state === MESH_STATE.CONNECTED ||
+      cur.state === MESH_STATE.CONNECTING ||
+      cur.state === MESH_STATE.SIGNALING
+    )
+      return;
+    if (!currentRoster().some(u => u.id === participantId)) return; // left while we were waiting
+    cur.reconnectAttempts = attempt;
+    bootstrapLog("mesh-reconnect-attempt", { role: S.role, target: participantId, attempt });
     network.connectPeer(participantId);
   }, delay);
 }
 
-function meshSetState(participantId, state){
+export function meshSetState(participantId, state) {
   const e = S.mesh.get(participantId);
-  if(e){ e.state = state; e.lastActivity = Date.now(); }
-  // Stage E: keep the ●/○/⚠/× indicators in the user list live —
+  if (e) {
+    e.state = state;
+    e.lastActivity = Date.now();
+  }
+  // keep the ●/○/⚠/× indicators in the user list live —
   // renderUsers() is cheap (rebuilds a short list) and this only fires
   // on real state transitions, not per-packet.
-  try{ renderUsers(); }catch{}
-  if(state===MESH_STATE.FAILED || state===MESH_STATE.DISCONNECTED){
+  try {
+    renderUsers();
+  } catch {}
+  if (state === MESH_STATE.FAILED || state === MESH_STATE.DISCONNECTED) {
     scheduleMeshReconnect(participantId);
   }
 }
 
 /* Deterministic connection ownership: given two participant IDs, the
    lexicographically smaller one is always the offer initiator. This is
-   the rule documented in the migration spec (§15) — it prevents both
+   the rule documented in the migration spec () — it prevents both
    sides from independently starting an RTCPeerConnection toward each
    other and ending up with two redundant DataChannels for the same pair. */
-function isMeshInitiator(localId, remoteId){
+export function isMeshInitiator(localId, remoteId) {
   return String(localId) < String(remoteId);
 }
 
-function getConnectedPeers(){
-  return [...S.mesh.values()].filter(e=>e.state===MESH_STATE.CONNECTED).map(e=>e.participantId);
+export function getConnectedPeers() {
+  return [...S.mesh.values()].filter(e => e.state === MESH_STATE.CONNECTED).map(e => e.participantId);
 }
 
-function getMeshConnectionState(participantId){
+export function getMeshConnectionState(participantId) {
   return meshEntry(participantId)?.state || MESH_STATE.CLOSED;
 }
 

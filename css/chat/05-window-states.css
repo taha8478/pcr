@@ -2,23 +2,66 @@
    (section 05 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
 /* ---- window states ---- */
-.app.minimized{position:fixed;left:auto;top:auto;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:min(300px,calc(100vw - 28px));height:43px;min-height:43px;border-radius:10px;cursor:pointer}
-
-.app.minimized .work,.app.minimized .status{display:none}
-
-.app.maximized{box-shadow:none;position:fixed;inset:0;top:auto;left:0;right:0;bottom:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;padding-top:env(safe-area-inset-top)}
-
-@media (max-width:760px){
-  .app.normal{width:100vw;height:100dvh;min-height:0;border:0;border-radius:0}
-  .left{width:120px;flex-basis:120px}
-  .right{display:none}
-  .title{display:none}
-  .chat{padding:15px 13px}
-  .typingline{padding:0 13px}
-  .bubble{max-width:88%}
-  .attach{padding:7px 8px}
+.app.minimized {
+  position: fixed;
+  left: auto;
+  top: auto;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(300px, calc(100vw - 28px));
+  height: 43px;
+  min-height: 43px;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-@media (min-width:761px){
-  .app.normal{width:min(1120px,96vw);height:min(720px,90dvh)}
+.app.minimized .work,
+.app.minimized .status {
+  display: none;
+}
+
+.app.maximized {
+  box-shadow: none;
+  position: fixed;
+  inset: 0;
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (max-width: 760px) {
+  .app.normal {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .left {
+    flex-basis: 120px;
+  }
+  .right {
+    display: none;
+  }
+  .title {
+    display: none;
+  }
+  .attach {
+    padding: 7px 8px;
+  }
+}
+
+@media (min-width: 761px) {
+  .app.normal {
+    width: min(1120px, 96vw);
+    height: min(720px, 90dvh);
+  }
 }

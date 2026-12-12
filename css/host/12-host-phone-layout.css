@@ -2,11 +2,32 @@
    (section 12 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
 /* ---- host, phone layout: no bottom dock; switch chats from the Overview button ---- */
-@media (max-width:760px){
-  #dock{display:none!important}
-  #host{--tb-top:47px;--tb-side:12px}
+@media (max-width: 760px) {
+  #dock {
+    display: none !important;
+  }
+  #host {
+    --tb-top: 47px;
+    --tb-side: 12px;
+  }
 }
 
-.tbb{position:relative}
+.tbb {
+  position: relative;
+}
 
-.tbb .bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff4d6a;color:#fff;font:700 11px system-ui;display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,77,106,.5)}
+.tbb .bdg {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ff4d6a;
+  color: var(--white);
+  font: 700 11px system-ui;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(255, 77, 106, 0.5);
+}

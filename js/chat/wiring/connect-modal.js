@@ -1,27 +1,35 @@
 /* wiring/connect-modal.js
-   Event wiring: connect dialog (host / peer), copy buttons, QR buttons
-   (part of the chat window — all chat scripts share one global scope and must load in the order listed in chat.html) */
-"use strict";
+   Event wiring: connect dialog (host / peer), copy buttons, QR buttons */
+
+import { $, input, modal } from "../core/dom-refs.js";
+import { S } from "../core/state.js";
+import { inviteLink } from "../crypto/encoding-and-codes.js";
+import { wireQrShowButton, wireQrScanButton } from "../qr/qr-ui.js";
+import { buildBootstrapDiagnosticReport } from "../diagnostics/ice-diagnostics.js";
+import { copyText } from "../ui/clipboard.js";
+import { closeAllConnections } from "../network/mesh-registry.js";
+import { makeHost, hostAcceptPeerOffer } from "../network/host.js";
+import { peerCreateOffer, applyHostAnswer } from "../network/peer.js";
 
 /* ---------------- wiring ---------------- */
 
-$("hostBtn").onclick=makeHost;
+$("hostBtn").onclick = makeHost;
 
-$("guestBtn").onclick=()=>{
+$("guestBtn").onclick = () => {
   $("hostPanel").classList.add("hidden");
   $("guestPanel").classList.remove("hidden");
 };
 
-$("verifyHost").onclick=peerCreateOffer;
-$("addPeer").onclick=hostAcceptPeerOffer;
-$("applyHostAnswer").onclick=applyHostAnswer;
+$("verifyHost").onclick = peerCreateOffer;
+$("addPeer").onclick = hostAcceptPeerOffer;
+$("applyHostAnswer").onclick = applyHostAnswer;
 
-$("enterChat").onclick=()=>{
+$("enterChat").onclick = () => {
   modal.classList.add("hide");
   input.focus();
 };
 
-// §MODAL-ESCAPE: mirrors the host's "enter chat" above — a peer whose
+// mirrors the host's "enter chat" above — a peer whose
 // bootstrap connection is stuck or has failed had no way to dismiss the
 // modal before this (guestClose reloads the page, discarding the whole
 // attempt and its diagnostics). This just hides the modal so they can
@@ -30,40 +38,42 @@ $("enterChat").onclick=()=>{
 // show a friendly "not ready yet" message if they try to chat before
 // bootstrapReady() is actually true, and the connection (or its
 // eventual failure) keeps proceeding in the background regardless.
-$("guestEnterChat").onclick=()=>{
+$("guestEnterChat").onclick = () => {
   modal.classList.add("hide");
   input.focus();
 };
 
-$("closeRoom").onclick=()=>{
-  S.closed=true;
+$("closeRoom").onclick = () => {
+  S.closed = true;
   closeAllConnections();
   location.reload();
 };
 
-$("guestClose").onclick=()=>{
-  S.closed=true;
+$("guestClose").onclick = () => {
+  S.closed = true;
   closeAllConnections();
   location.reload();
 };
 
-$("copyHostLink").onclick=()=>{ copyText(inviteLink(),$("copyHostLink"),"copy invite link (peers just open it)"); };
-$("copyHost").onclick=()=>{
-  copyText(S.hostCode,$("copyHost"),"copy invite code");
+$("copyHostLink").onclick = () => {
+  copyText(inviteLink(), $("copyHostLink"), "copy invite link (peers just open it)");
+};
+$("copyHost").onclick = () => {
+  copyText(S.hostCode, $("copyHost"), "copy invite code");
 };
 
-$("copyAnswer").onclick=()=>{
-  copyText($("answerCode").textContent,$("copyAnswer"),"copy reply code");
+$("copyAnswer").onclick = () => {
+  copyText($("answerCode").textContent, $("copyAnswer"), "copy reply code");
 };
 
-// §ICE-DIAG: builds the report fresh at click time (not cached) so it
+// builds the report fresh at click time (not cached) so it
 // always reflects the very latest getStats() sample and event history.
-$("copyBootstrapDiag").onclick=()=>{
-  copyText(buildBootstrapDiagnosticReport(),$("copyBootstrapDiag"),"copy diagnostics");
+$("copyBootstrapDiag").onclick = () => {
+  copyText(buildBootstrapDiagnosticReport(), $("copyBootstrapDiag"), "copy diagnostics");
 };
 
-wireQrShowButton("showHostCodeQr", ()=>S.hostCode, "Invite code");
-wireQrShowButton("showAnswerCodeQr", ()=>$("answerCode").textContent, "Reply code");
+wireQrShowButton("showHostCodeQr", () => S.hostCode, "Invite code");
+wireQrShowButton("showAnswerCodeQr", () => $("answerCode").textContent, "Reply code");
 wireQrScanButton("scanHostIn", "hostIn");
 wireQrScanButton("scanAnswerIn", "answerIn");
 wireQrScanButton("scanHostAnswerIn", "hostAnswerIn");

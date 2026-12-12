@@ -1,0 +1,25 @@
+{
+  "name": "private-chat-room",
+  "version": "1.0.0",
+  "description": "Serverless peer-to-peer (WebRTC, IPv6-only) chat in the browser — no backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "start:dist": "node scripts/serve.mjs dist",
+    "build": "node scripts/build.mjs",
+    "build:single": "node scripts/build.mjs --single",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node --test \"tests/e2e/*.test.js\"",
+    "format": "prettier --write \"js/**/*.js\" \"css/**/*.css\" \"scripts/*.mjs\" \"tests/**/*.js\"",
+    "format:check": "prettier --check \"js/**/*.js\" \"css/**/*.css\" \"scripts/*.mjs\" \"tests/**/*.js\""
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.3.0"
+  }
+}

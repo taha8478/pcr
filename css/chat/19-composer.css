@@ -2,43 +2,141 @@
    (section 19 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
 /* ---- composer ---- */
-.compose{padding:7px 8px 7px 18px;border-radius:28px;background:rgba(24,26,34,.62);border:1px solid var(--line-2);transition:border-color .18s,box-shadow .18s}
+.compose {
+  padding: 7px 8px 7px 18px;
+  border-radius: 28px;
+  background: rgba(24, 26, 34, 0.62);
+  border: 1px solid var(--line-2);
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
 
-.compose:focus-within{border-color:rgba(77,163,255,.65);box-shadow:var(--ring),0 10px 28px rgba(0,0,0,.45)}
+.compose:focus-within {
+  border-color: rgba(77, 163, 255, 0.65);
+  box-shadow:
+    var(--ring),
+    0 10px 28px var(--black-a45);
+}
 
-.prompt{display:none}
+.prompt {
+  display: none;
+}
 
-.composerow{gap:4px;min-height:44px}
+.composerow {
+  gap: 4px;
+  min-height: 44px;
+}
 
-#input{font-size:15px;padding:10px 4px;color:#f1f4f8}
+#input {
+  font-size: 15px;
+  padding: 10px 4px;
+  color: #f1f4f8;
+}
 
-#input::placeholder{color:#8b98a8;opacity:1}
+#input::placeholder {
+  color: #8b98a8;
+  opacity: 1;
+}
 
-.replybar{border-radius:14px;margin:2px 4px 2px 0;padding:7px 12px;font-size:12.5px;border-left-width:3px}
+.replybar {
+  border-radius: 14px;
+  margin: 2px 4px 2px 0;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-left-width: 3px;
+}
 
-.replybar-text{color:#c3ccd8}
+.replybar-text {
+  color: var(--text-soft-2);
+}
 
-.replybar-cancel{font-size:15px;border-radius:8px}
+.replybar-cancel {
+  font-size: 15px;
+  border-radius: 8px;
+}
 
-.replybar-cancel:hover{background:rgba(255,255,255,.1)}
+.replybar-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
 
-.attach:not(.recording){width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;color:#aeb9c7;background:transparent;border-color:transparent;transition:background .15s,color .15s}
+.attach:not(.recording) {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  color: #aeb9c7;
+  background: transparent;
+  border-color: transparent;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
 
-.attach:not(.recording)::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.attach:not(.recording)::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--ico) center/contain no-repeat;
+  mask: var(--ico) center/contain no-repeat;
+}
 
-.attach:not(.recording):hover{background:var(--fill-2);color:#fff}
+.attach:not(.recording):hover {
+  background: var(--fill-2);
+  color: var(--white);
+}
 
-#attachBtn{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5%22/%3E%3C/svg%3E")}
+#attachBtn {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5%22/%3E%3C/svg%3E");
+}
 
-#micBtn{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%229%22 y=%222%22 width=%226%22 height=%2212%22 rx=%223%22/%3E%3Cpath d=%22M19 10v1a7 7 0 01-14 0v-1M12 18v4M8 22h8%22/%3E%3C/svg%3E")}
+#micBtn {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%229%22 y=%222%22 width=%226%22 height=%2212%22 rx=%223%22/%3E%3Cpath d=%22M19 10v1a7 7 0 01-14 0v-1M12 18v4M8 22h8%22/%3E%3C/svg%3E");
+}
 
-.attach.recording{height:42px;padding:0 16px;border-radius:21px;font:600 13px var(--ui)}
+.attach.recording {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 21px;
+  font: 600 13px var(--ui);
+}
 
-.send{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;flex:0 0 auto;
-  background:linear-gradient(180deg,#2a82f5,#0a55cf);border:1px solid rgba(255,255,255,.25)}
+.send {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  /* flex, not grid: the button still contains the word "send" (font-size 0); in a grid that text became a second row
+     and pushed the arrow icon above the centre */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  line-height: 0;
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #2a82f5, #0a55cf);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
 
-.send::before{content:"";width:22px;height:22px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 19V5M5 12l7-7 7 7%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 19V5M5 12l7-7 7 7%22/%3E%3C/svg%3E") center/contain no-repeat}
+.send::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: var(--white);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 19V5M5 12l7-7 7 7%22/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 19V5M5 12l7-7 7 7%22/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
 
-.send:hover{box-shadow:0 6px 18px rgba(10,132,255,.55)}
+.send:hover {
+  box-shadow: 0 6px 18px rgba(10, 132, 255, 0.55);
+}
 
-.send:active{transform:scale(.92)}
+.send:active {
+  transform: scale(0.92);
+}

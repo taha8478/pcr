@@ -1,6 +1,8 @@
 /* Window states (minimized / maximized) and the narrow-screen layout
    (section 05 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
-@media (max-width:760px){
-  body{padding:0}
+@media (max-width: 760px) {
+  body {
+    padding: 0;
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "name": "Private Chat Room",
+  "short_name": "PCR",
+  "description": "Serverless peer-to-peer chat (WebRTC, IPv6) \u2014 no server",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#021039",
+  "theme_color": "#021039",
+  "icons": [
+    {
+      "src": "assets/icons/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -2,8 +2,19 @@
    (section 20 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
 /* ---- status bar ---- */
-.status{height:30px;flex-basis:30px;font-size:12px;color:#9aa7b6;padding-top:6px}
+.status {
+  height: 30px;
+  flex-basis: 30px;
+  font-size: 12px;
+  color: #9aa7b6;
+  padding-top: 6px;
+}
 
-.gh a{color:#9aa7b6;transition:color .15s}
+.gh a {
+  color: #9aa7b6;
+  transition: color 0.15s;
+}
 
-.gh a:hover{color:var(--accent)}
+.gh a:hover {
+  color: var(--accent);
+}

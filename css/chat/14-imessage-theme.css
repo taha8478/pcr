@@ -1,52 +1,96 @@
 /* iMessage-style black & blue theme, glass bubbles, shadows
    (section 14 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
-.chat{background:radial-gradient(120% 60% at 85% -10%,rgba(10,132,255,.16),transparent 60%),radial-gradient(90% 50% at 0% 110%,rgba(10,132,255,.08),transparent 60%),linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.78))}
+.chat {
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(10, 132, 255, 0.16), transparent 60%),
+    radial-gradient(90% 50% at 0% 110%, rgba(10, 132, 255, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.78));
+}
 
-.msg.bubble-row{margin:6px 0}
+.bubble {
+  position: relative;
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+}
 
-.msg.bubble-row.cont{margin-top:2px}
+.msg.bubble-row .bubble {
+  border-bottom-left-radius: 6px;
+}
 
-.bubble{position:relative;border-radius:19px;padding:8px 13px 7px;border:1px solid rgba(255,255,255,.14);color:#f2f4f7;
- background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));
- -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
- box-shadow:0 8px 20px rgba(0,0,0,.50),0 2px 4px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.25)}
+.msg.bubble-row.cont .bubble {
+  border-top-left-radius: 19px;
+}
 
-.msg.bubble-row .bubble{border-bottom-left-radius:6px}
+.msg.bubble-row.self .bubble {
+  color: var(--white);
+  -webkit-backdrop-filter: blur(12px) saturate(1.7);
+  backdrop-filter: blur(12px) saturate(1.7);
+  border-bottom-left-radius: 19px;
+  border-bottom-right-radius: 6px;
+}
 
-.msg.bubble-row.cont .bubble{border-top-left-radius:19px}
+.msg.bubble-row.self.cont .bubble {
+  border-top-left-radius: 19px;
+  border-top-right-radius: 19px;
+}
 
-.msg.bubble-row.self .bubble{border-color:rgba(130,190,255,.55);color:#fff;
- background:linear-gradient(180deg,rgba(78,168,255,.95),rgba(8,108,240,.92));
- -webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7);
- box-shadow:0 8px 22px rgba(10,110,240,.42),0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,40,120,.35)}
+.msg.bubble-row.self .bnick {
+  display: none;
+}
 
-.msg.bubble-row.self .bubble{border-bottom-left-radius:19px;border-bottom-right-radius:6px}
+.btext {
+  color: inherit;
+}
 
-.msg.bubble-row.self.cont .bubble{border-top-left-radius:19px;border-top-right-radius:19px}
+.btext a {
+  color: var(--sky-light);
+}
 
-.msg.bubble-row.self .bnick{display:none}
+.msg.bubble-row.self .btext a {
+  color: var(--white);
+}
 
-.btext{color:inherit}
+.btime {
+  color: rgba(255, 255, 255, 0.55);
+}
 
-.btext a{color:#8cc6ff}
+.msg.bubble-row.self .replyq {
+  border-left-color: var(--white-a60);
+  color: rgba(255, 255, 255, 0.85);
+}
 
-.msg.bubble-row.self .btext a{color:#fff}
+.msg.bubble-row.self .replyq b {
+  color: var(--white);
+}
 
-.btime{color:rgba(255,255,255,.55)}
+.edited {
+  color: inherit;
+  opacity: 0.7;
+}
 
-.msg.bubble-row.self .btime{color:rgba(255,255,255,.75)}
+.compose {
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 var(--white-a12);
+}
 
-.msg.bubble-row.self .replyq{border-left-color:rgba(255,255,255,.6);color:rgba(255,255,255,.85)}
+#input {
+  background: transparent;
+  caret-color: #4da3ff;
+}
 
-.msg.bubble-row.self .replyq b{color:#fff}
+.send {
+  color: var(--white);
+  box-shadow:
+    0 4px 14px rgba(10, 132, 255, 0.5),
+    inset 0 1px 0 var(--white-a35);
+}
 
-.edited{color:inherit;opacity:.7}
-
-.compose{background:rgba(22,22,28,.55);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:0 10px 28px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.12)}
-
-#input{background:transparent;color:#f2f4f7;caret-color:#4da3ff}
-
-.send{background:linear-gradient(180deg,#4ea8ff,#0a6cf0);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:18px;box-shadow:0 4px 14px rgba(10,132,255,.50),inset 0 1px 0 rgba(255,255,255,.35)}
-
-html.lite .bubble,html.lite .compose{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .bubble,
+html.lite .compose {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

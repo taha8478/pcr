@@ -1,12 +1,26 @@
 /* Persian/RTL, readability, touch, low-power mode
    (section 13 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
-@media (pointer:coarse){
-  .tbb{width:44px;height:44px}
+@media (pointer: coarse) {
+  .tbb {
+    width: 44px;
+    height: 44px;
+  }
 }
 
-html.lite #dock, html.lite .tbb, html.lite #help, html.lite #ctx, html.lite .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite #dock,
+html.lite .tbb,
+html.lite #help,
+html.lite #ctx,
+html.lite .glass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
 
-html.lite #dust{display:none}
+html.lite #dust {
+  display: none;
+}
 
-html.light:not(.embed){filter:invert(.93) hue-rotate(180deg)}
+html.light:not(.embed) {
+  filter: invert(0.93) hue-rotate(180deg);
+}

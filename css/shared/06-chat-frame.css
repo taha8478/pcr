@@ -1,4 +1,6 @@
 /* Chat frame (inside a floating window): embed-mode overrides
    (section 06 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
-html.embed #host{display:none!important}
+html.embed #host {
+  display: none !important;
+}

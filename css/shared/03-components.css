@@ -1,8 +1,2 @@
 /* Attachments, composer buttons, status bar, dialogs/modals, QR overlays, utilities
    (section 03 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
-
-.ok{color:var(--g)}
-
-.wait{color:var(--y)}
-
-.bad{color:var(--r)}

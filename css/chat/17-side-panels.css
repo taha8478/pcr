@@ -2,30 +2,107 @@
    (section 17 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
 /* ---- side panels ---- */
-.side{padding:14px 10px}
+.side {
+  padding: 14px 10px;
+}
 
-.st{font-size:12px;font-weight:700;letter-spacing:.1em;color:#8795a6;padding:6px 10px 8px}
+.st {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8795a6;
+  padding: 6px 10px 8px;
+}
 
-summary.st{border-radius:8px}
+summary.st {
+  border-radius: 8px;
+}
 
-summary.st:hover{color:#c3ccd8}
+summary.st:hover {
+  color: var(--text-soft-2);
+}
 
-.room{margin:0 6px 4px;padding:8px 12px;border-radius:11px;background:rgba(75,227,138,.10);border:1px solid rgba(75,227,138,.22);color:var(--ok);font-size:13px;font-weight:600}
+.room {
+  margin: 0 6px 4px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: rgba(75, 227, 138, 0.1);
+  border: 1px solid rgba(75, 227, 138, 0.22);
+  color: var(--ok);
+  font-size: 13px;
+  font-weight: 600;
+}
 
-.small{font-size:12.5px;line-height:1.7;color:var(--m);padding:3px 10px}
+.small {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--m);
+  padding: 3px 10px;
+}
 
-.diagline{font-size:12px;line-height:1.65;color:var(--m)}
+.diagline {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--m);
+}
 
-.u{margin:1px 4px;padding:7px 10px;border-radius:10px;font-size:13px;color:#c3ccd8;transition:background .15s}
+.u {
+  margin: 1px 4px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text-soft-2);
+  transition: background 0.15s;
+}
 
-.u:hover{background:var(--fill)}
+.u:hover {
+  background: var(--fill);
+}
 
-.u.me{color:var(--ok);font-weight:600}
+.u.me {
+  color: var(--ok);
+  font-weight: 600;
+}
 
-.u .tag{font-size:12px;font-weight:600;letter-spacing:.02em;padding:1px 7px;border-radius:999px;border-width:1px}
+.u .tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border-width: 1px;
+}
 
-.copy,.qrbtn{display:block;min-height:40px;line-height:1.2;display:flex;align-items:center;justify-content:center;padding:9px 12px;font-size:12.5px;font-weight:500;color:#c3ccd8;border:1px solid var(--line-2);border-radius:11px;background:var(--fill);transition:background .15s,border-color .15s,color .15s,transform .12s}
+.copy,
+.qrbtn {
+  display: block;
+  min-height: 40px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-soft-2);
+  border: 1px solid var(--line-2);
+  border-radius: 11px;
+  background: var(--fill);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.12s;
+}
 
-.copy:hover,.qrbtn:hover{background:var(--fill-2);border-color:rgba(255,255,255,.28);color:#fff}
+.copy:hover,
+.qrbtn:hover {
+  background: var(--fill-2);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--white);
+}
 
-.copy:active,.qrbtn:active{transform:scale(.98)}
+.copy:active,
+.qrbtn:active {
+  transform: scale(0.98);
+}

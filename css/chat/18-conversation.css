@@ -2,66 +2,187 @@
    (section 18 of the original stylesheet — files load in numeric order; later layers override earlier ones) */
 
 /* ---- conversation ---- */
-.chat{padding:18px 22px 12px;line-height:1.55;scroll-behavior:smooth}
-
-@media (prefers-reduced-motion:reduce){
-  .chat{scroll-behavior:auto}
+.chat {
+  padding: 18px 22px 12px;
+  line-height: 1.55;
+  scroll-behavior: smooth;
 }
 
-.msg.bubble-row{margin:7px 0}
+@media (prefers-reduced-motion: reduce) {
+  .chat {
+    scroll-behavior: auto;
+  }
+}
 
-.msg.bubble-row.cont{margin-top:2px}
+.msg.bubble-row {
+  margin: 7px 0;
+}
 
-.bubble{max-width:min(74%,580px);padding:9px 14px 7px;border-radius:20px;border:1px solid var(--line);color:#f1f4f8;
-  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.07));
-  box-shadow:0 1px 2px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
+.msg.bubble-row.cont {
+  margin-top: 2px;
+}
 
-.msg.bubble-row.self .bubble{border-color:transparent;
-  background:linear-gradient(180deg,#1a70ea,#0a55cf);
-  box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 20px rgba(10,108,240,.34),inset 0 1px 0 rgba(255,255,255,.30)}
+.bubble {
+  max-width: min(74%, 580px);
+  padding: 9px 14px 7px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  color: #f1f4f8;
+  background: linear-gradient(180deg, var(--white-a12), var(--white-a07));
+  box-shadow:
+    0 1px 2px var(--black-a45),
+    0 6px 16px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
 
-.btext{font-size:15px;line-height:1.6}
+.msg.bubble-row.self .bubble {
+  border-color: transparent;
+  background: linear-gradient(180deg, #1a70ea, #0a55cf);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 20px rgba(10, 108, 240, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
 
-.bnick{font-size:13px;font-weight:600;color:#7cbcff}
+.btext {
+  font-size: 15px;
+  line-height: 1.6;
+}
 
-.bhead{margin-bottom:3px}
+.bnick {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7cbcff;
+}
 
-.btime,.tm{font-size:12px;color:#a3afbe}
+.bhead {
+  margin-bottom: 3px;
+}
 
-.msg.bubble-row.self .btime{color:rgba(255,255,255,.82)}
+.btime,
+.tm {
+  font-size: 12px;
+  color: #a3afbe;
+}
 
-.react-btn{font-size:13px;color:#a3afbe;border-radius:8px}
+.msg.bubble-row.self .btime {
+  color: rgba(255, 255, 255, 0.82);
+}
 
-.react-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.react-btn {
+  font-size: 13px;
+  color: #a3afbe;
+  border-radius: 8px;
+}
 
-.reaction{font-size:12.5px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);border-color:var(--line-2)}
+.react-btn:hover {
+  color: var(--white);
+  background: var(--white-a12);
+}
 
-.reaction.mine{background:var(--accent-soft);border-color:rgba(77,163,255,.55);color:#cfe6ff}
+.reaction {
+  font-size: 12.5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--white-a08);
+  border-color: var(--line-2);
+}
 
-.picker{padding:5px;border-radius:14px;background:rgba(10,14,22,.85);border:1px solid var(--line-2);max-width:260px}
+.reaction.mine {
+  background: var(--accent-soft);
+  border-color: rgba(77, 163, 255, 0.55);
+  color: #cfe6ff;
+}
 
-.emoji-opt{font-size:17px;border-radius:10px;border-color:transparent;background:transparent;transition:transform .12s var(--ease),background .12s}
+.picker {
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(10, 14, 22, 0.85);
+  border: 1px solid var(--line-2);
+  max-width: 260px;
+}
 
-.emoji-opt:hover{background:var(--fill-2);transform:scale(1.15)}
+.emoji-opt {
+  font-size: 17px;
+  border-radius: 10px;
+  border-color: transparent;
+  background: transparent;
+  transition:
+    transform 0.12s var(--ease),
+    background 0.12s;
+}
 
-.replyq{font-size:12.5px;color:#b9c3cf;border-left-width:3px;border-radius:2px}
+.emoji-opt:hover {
+  background: var(--fill-2);
+  transform: scale(1.15);
+}
 
-.att-img{border-radius:12px;max-width:260px;max-height:260px}
+.replyq {
+  font-size: 12.5px;
+  color: #b9c3cf;
+  border-left-width: 3px;
+  border-radius: 2px;
+}
 
-.att-file{border-radius:12px;background:rgba(255,255,255,.07);padding:9px 12px}
+.att-img {
+  border-radius: 12px;
+  max-width: 260px;
+  max-height: 260px;
+}
 
-.sys,.err,.note{font-size:13px;line-height:1.55}
+.att-file {
+  border-radius: 12px;
+  background: var(--white-a07);
+  padding: 9px 12px;
+}
 
-.sys{color:#aab5c2}
+.sys,
+.err,
+.note {
+  font-size: 13px;
+  line-height: 1.55;
+}
 
-.err{color:var(--danger)}
+.sys {
+  color: var(--text-soft);
+}
 
-.note{color:var(--warn)}
+.err {
+  color: var(--danger);
+}
 
-.daysep{margin:16px 0 10px;font-size:12px;font-weight:600;color:#aab5c2}
+.note {
+  color: var(--warn);
+}
 
-.typingline{font-size:12.5px;color:#aab5c2;padding:0 16px;min-height:18px;line-height:18px}
+.daysep {
+  margin: 16px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
 
-.avatar{width:20px;height:20px;font-size:12px}
+.typingline {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  padding: 0 16px;
+  min-height: 18px;
+  line-height: 18px;
+}
 
-.jump{right:24px;bottom:104px;padding:9px 14px;font-size:12.5px;font-weight:600;border-color:rgba(77,163,255,.5);background:rgba(10,24,44,.92);color:#cfe6ff}
+.avatar {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+
+.jump {
+  right: 24px;
+  bottom: 104px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-color: rgba(77, 163, 255, 0.5);
+  background: rgba(10, 24, 44, 0.92);
+  color: #cfe6ff;
+}

@@ -2,15 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; font-src 'self' data:; frame-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#021039">
 <link rel="icon" href="assets/icons/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/icon.png">
 <script src="js/shared/early-preferences.js"></script>
 <title>Private Chat Room</title>
 
 <!-- Styles. Files load in numeric order (later layers override earlier ones).
      shared/ = rules both pages need, host/ = rules for this page only. -->
+<link rel="stylesheet" href="css/shared/00-tokens.css">
 <link rel="stylesheet" href="css/shared/01-base.css">
 <link rel="stylesheet" href="css/shared/03-components.css">
 <link rel="stylesheet" href="css/shared/04-page-background.css">
@@ -65,25 +68,7 @@
   <div id="ctx"></div>
 </div>
 
-<!-- ===== Scripts: all host scripts share one global scope, so the ORDER below matters. ===== -->
-<script src="js/host/core/state.js"></script>
-<script src="js/host/windows/layout.js"></script>
-<script src="js/host/windows/momentum.js"></script>
-<script src="js/host/windows/snap.js"></script>
-<script src="js/host/windows/drag-and-resize.js"></script>
-<script src="js/host/windows/window-factory.js"></script>
-<script src="js/host/bridge/chat-frames.js"></script>
-<script src="js/host/ui/glass-button.js"></script>
-<script src="js/host/ui/dust.js"></script>
-<script src="js/host/core/ui-refs.js"></script>
-<script src="js/host/audio/sounds.js"></script>
-<script src="js/host/core/saved-layout.js"></script>
-<script src="js/host/windows/helpers.js"></script>
-<script src="js/host/ui/dock.js"></script>
-<script src="js/host/ui/context-menu.js"></script>
-<script src="js/host/ui/overview.js"></script>
-<script src="js/host/ui/toolbar-and-shortcuts.js"></script>
-<script src="js/host/ui/background-clock.js"></script>
-<script src="js/host/boot.js"></script>
+<!-- All scripts are ES modules: each file declares its own imports. -->
+<script type="module" src="js/host/main.js"></script>
 </body>
 </html>
