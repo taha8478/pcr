@@ -102,6 +102,7 @@ export async function getBootstrapIceStats(pc) {
     localCandidates: { host: 0, srflx: 0, relay: 0, prflx: 0, other: 0 },
     remoteCandidates: { host: 0, srflx: 0, relay: 0, prflx: 0, other: 0 },
     selectedPair: null,
+    pairs: [],
     error: null,
   };
   if (!pc) {
@@ -121,6 +122,23 @@ export async function getBootstrapIceStats(pc) {
         const t = ["host", "srflx", "relay", "prflx"].includes(r.candidateType) ? r.candidateType : "other";
         result.remoteCandidates[t]++;
       }
+    });
+
+    // Per-pair STUN check counters: shows whether packets leave and whether any arrive.
+    const num = v => (typeof v === "number" ? v : "n/a");
+    stats.forEach(r => {
+      if (r.type !== "candidate-pair") return;
+      const local = byId.get(r.localCandidateId);
+      const remote = byId.get(r.remoteCandidateId);
+      result.pairs.push({
+        state: r.state || "unavailable",
+        local: candidateSummaryText(local ? describeCandidateStat(local) : null),
+        remote: candidateSummaryText(remote ? describeCandidateStat(remote) : null),
+        requestsSent: num(r.requestsSent),
+        responsesReceived: num(r.responsesReceived),
+        requestsReceived: num(r.requestsReceived),
+        responsesSent: num(r.responsesSent),
+      });
     });
 
     // The "selected" candidate pair is exposed a couple of different
@@ -266,13 +284,16 @@ function startBootstrapStatsPolling(diag) {
       return;
     }
     const ice = diag.pc.iceConnectionState;
-    if (ice === "closed" || ice === "failed" || diag.dcState === "open") {
+    if (ice === "closed" || diag.dcState === "open") {
       stopBootstrapStatsPolling(diag);
       return;
     }
     const stats = await getBootstrapIceStats(diag.pc);
     if (S.bootstrapDiag !== diag) return; // superseded while the async getStats() call was in flight
+    // some browsers drop the pairs once ICE fails — keep the last non-empty list
+    if (!stats.pairs.length && diag.lastStats?.pairs?.length) stats.pairs = diag.lastStats.pairs;
     diag.lastStats = stats;
+    if (ice === "failed") stopBootstrapStatsPolling(diag); // one final sample taken above
     renderBootstrapDiagnostics();
   }, 1500);
 }
@@ -342,6 +363,14 @@ export function buildBootstrapDiagnosticReport() {
         lines.push(`  remote: ${diag.lastStats.selectedPair.remote}`);
       } else {
         lines.push("selected candidate pair: none");
+      }
+      const pairs = diag.lastStats.pairs || [];
+      lines.push(`candidate pairs (${pairs.length}):`);
+      for (const p of pairs) {
+        lines.push(`  [${p.state}] ${p.local} -> ${p.remote}`);
+        lines.push(
+          `    requestsSent=${p.requestsSent} responsesReceived=${p.responsesReceived} requestsReceived=${p.requestsReceived} responsesSent=${p.responsesSent}`
+        );
       }
     }
   } else {
